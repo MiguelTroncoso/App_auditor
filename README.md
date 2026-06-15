@@ -23,30 +23,77 @@ npm install
 npm run dev
 ```
 
+Luego abre:
+
+```bash
+http://127.0.0.1:5173
+```
+
+`npm run dev` levanta dos servicios:
+
+- Frontend Vite en `http://127.0.0.1:5173`.
+- API/backend en `http://127.0.0.1:8787`.
+
+La primera vez la app pedira crear el usuario administrador. Despues el registro queda cerrado, salvo que configures `ALLOW_REGISTRATION=true`.
+
 ## Comandos utiles
 
 ```bash
 npm run build
+npm start
 ```
 
 ## Subir a hosting
 
-La aplicacion se puede publicar como sitio estatico. Para un hosting comun con `public_html`, cPanel, Hostinger, DonWeb, Netlify, Vercel o similar:
+La version con datos reales necesita hosting con Node.js, porque ahora incluye backend, login, sesiones y base de datos SQLite. Un hosting solo estatico sirve para la demo visual, pero no para manejar datos reales.
+
+Build de produccion:
 
 ```bash
 npm install
 npm run build
 ```
 
-Luego sube el contenido de la carpeta `dist/` al hosting. Sube los archivos que estan dentro de `dist`, no la carpeta completa, salvo que tu hosting te pida una carpeta especifica.
+Inicio de produccion:
+
+```bash
+npm start
+```
+
+Variables recomendadas:
+
+```bash
+PORT=8787
+NODE_ENV=production
+DATA_DIR=/ruta/privada/fuera_de_public_html
+DATABASE_PATH=/ruta/privada/fuera_de_public_html/app-auditor.sqlite
+ALLOW_REGISTRATION=false
+```
 
 Para probar el build antes de subirlo:
 
 ```bash
-npm run preview
+npm run build
+npm start
 ```
 
-La app ya incluye configuracion basica para movil: diseno responsivo, manifest web, color de tema, icono y service worker. En Android o iPhone se puede abrir desde el navegador y agregar a la pantalla de inicio si el hosting usa HTTPS.
+La app incluye configuracion basica para movil: diseno responsivo, manifest web, color de tema, icono y service worker. En Android o iPhone se puede abrir desde el navegador y agregar a la pantalla de inicio si el hosting usa HTTPS.
+
+## Datos reales
+
+La app ya permite:
+
+- Crear usuario administrador con cookie `httpOnly`.
+- Crear empresa con RUT, regimen y tasa PPM.
+- Crear periodos mensuales.
+- Cargar documentos manualmente.
+- Importar CSV de compras o ventas descargados del SII.
+- Clasificar compras como recuperables o no recuperables.
+- Calcular IVA debito, IVA credito, remanente anterior, PPM, retenciones y pago/remanente estimado.
+- Exportar borrador interno F29 en JSON.
+- Mantener bitacora de eventos.
+
+La base de datos se guarda por defecto en `data/app-auditor.sqlite`. Respaldala con frecuencia y mantenla fuera de carpetas publicas del hosting.
 
 ## Nota tributaria
 
