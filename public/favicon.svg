@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>App Auditor SII</title>
+  <rect width="512" height="512" rx="72" fill="#162033"/>
+  <rect x="96" y="86" width="320" height="340" rx="38" fill="#2563eb"/>
+  <path d="M256 142l105 42v72c0 70-43 132-105 158-62-26-105-88-105-158v-72l105-42z" fill="#d8f3ff"/>
+  <path d="M256 178l71 28v50c0 48-29 91-71 111-42-20-71-63-71-111v-50l71-28z" fill="#162033"/>
+  <path d="M231 263l-22-22-27 27 49 49 96-96-27-27-69 69z" fill="#d8f3ff"/>
+</svg>

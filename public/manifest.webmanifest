@@ -1,0 +1,19 @@
+{
+  "name": "App Auditor SII Chile",
+  "short_name": "App Auditor",
+  "description": "Asistente web para preparar obligaciones tributarias mensuales y anuales ante el SII en Chile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#162033",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
